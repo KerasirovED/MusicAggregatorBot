@@ -1,0 +1,35 @@
+
+name: music_aggregator_bot
+
+services:
+  music_aggregator_bot:
+    image: kerasiroved/music_aggregator_bot:latest
+    container_name: music_aggregator_bot
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DB_HOST: music_aggregator_db
+      DB_PORT: 5432
+      DB_NAME: music_aggregator_bot
+    depends_on:
+      - music_aggregator_db
+    networks:
+      - music_aggregator_bot
+
+  music_aggregator_db:
+    image: postgres:15.2-alpine
+    container_name: music_aggregator_db
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      POSTGRES_USER: ${DB_USER:?The DB_USER is mandatory for the project!}
+      POSTGRES_PASSWORD: ${DB_PASS:?The DB_USER is mandatory for the project!}
+      POSTGRES_DB: music_aggregator_bot
+    ports:
+      - 5432:5432
+    networks:
+      - music_aggregator_bot
+
+networks:
+  music_aggregator_bot:
+    driver: bridge

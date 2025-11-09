@@ -1,0 +1,12 @@
+venv/
+bats/
+.idea/
+.git/
+Dockerfile
+.env*
+compose*
+commands_description
+.dockerignore
+.gitignore
+alembic.local*
+*.pem

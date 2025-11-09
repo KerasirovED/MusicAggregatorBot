@@ -1,0 +1,8 @@
+venv/
+.idea/
+__pycache__/
+
+.env
+.env.dev
+alembic.local.ini
+*.pem

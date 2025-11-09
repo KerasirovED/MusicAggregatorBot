@@ -1,0 +1,36 @@
+
+name: music_aggregator_bot_dev
+
+services:
+  music_aggregator_bot_dev:
+    build: .
+    container_name: music_aggregator_bot_dev
+    env_file: .env
+    environment:
+      DB_HOST: music_aggregator_db_dev
+      DB_PORT: 5432
+      DB_NAME: music_aggregator_bot_dev
+    volumes:
+      - .:/music_aggregator_bot
+    depends_on:
+      - music_aggregator_db_dev
+    networks:
+      - music_aggregator_bot_dev
+
+  music_aggregator_db_dev:
+    image: postgres:15.2-alpine
+    container_name: music_aggregator_db_dev
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      POSTGRES_USER: ${DB_USER?:DB_USER must be specified!}
+      POSTGRES_PASSWORD: ${DB_PASS?:DB_PASS must be specified!}
+      POSTGRES_DB: music_aggregator_bot_dev
+    networks:
+      - music_aggregator_bot_dev
+    ports:
+      - 5433:5432
+
+networks:
+  music_aggregator_bot_dev:
+    driver: bridge
